@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encircled energy</title>
+<meta name="description" content="Fraction of a star's light that falls in apertures of different sizes, for a Moffat or Gaussian PSF, with nominal seeing for 20 observatories.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2308111f'/%3E%3Ccircle cx='8' cy='8' r='5.5' fill='none' stroke='%2362c2ff' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='2.3' fill='%2362c2ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div>
+<div class="site-banner"><div class="site-banner-inner">
+  <div class="site-banner-text"><h2>Encircled energy</h2>
+    <p>How much of a star's light goes through an aperture &middot; compared with a nominal one &middot; nominal seeing for 20 observatories</p></div>
+  <a href="https://eartigau.github.io/" class="home-link">&larr; Home</a>
+</div></div>
+
+<main class="app">
+  <aside class="card controls"><div class="col">
+    <h2>Point-spread function</h2>
+    <label class="f"><span>Observatory</span><select id="site"></select></label>
+    <div class="row">
+      <label class="f"><span>FWHM (&Prime;)</span><input id="fwhm" type="number" min="0.05" step="0.05"></label>
+      <label class="f"><span>Profile</span><select id="profile"><option value="moffat">Moffat</option><option value="gaussian">Gaussian</option></select></label>
+      <label class="f"><span>&beta;</span><input id="beta" type="number" min="1.05" step="0.1"></label>
+    </div>
+    <div class="chips" id="betaChips" aria-label="Usual values of beta"></div>
+    <p class="err" id="err" role="alert"></p>
+    </div><div class="col">
+    <h2>Size that holds</h2>
+    <div class="tiles" id="tiles"></div>
+    <h2>Apertures at this observatory</h2>
+    <div class="chips" id="fibres"></div>
+    <div class="note" id="siteNote"></div>
+  </div></aside>
+    <div class="card aps">
+      <div class="head"><h2>Apertures</h2>
+        <span class="seg" id="conv"><button data-v="d" class="on">diameter</button><button data-v="r">radius</button></span>
+        <span class="add"><input id="newAp" type="number" min="0.05" step="0.1" placeholder="size (&Prime;)" aria-label="Size of the aperture to add"><button id="addBtn">+ Add</button></span>
+        <button id="reset" title="Back to 2.2 and 2.0 arcsec at the OMM">Reset</button>
+      </div>
+      <div class="tw"><table class="t" id="tab"><thead><tr>
+        <th>Nominal</th><th></th><th id="thSize">Diameter (&Prime;)</th><th class="l">Name</th><th>Diameter / FWHM</th>
+        <th>Encircled energy</th><th>Minus nominal (points)</th><th>Ratio to nominal</th><th>Gain or loss</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="plots">
+      <div class="card plot"><div class="head"><h2 id="t1">Encircled energy against aperture diameter</h2></div><div class="svgbox" id="p1"></div></div>
+      <div class="card plot"><div class="head"><h2>Encircled energy against seeing</h2>
+        <span class="seg" id="mode"><button data-v="abs" class="on">absolute</button><button data-v="rel">relative to nominal</button></span>
+        <span class="legend" id="legend"></span></div><div class="svgbox" id="p2"></div></div>
+    </div>
+</main>
+
+<details class="card srcs"><summary>Observatory values and their sources, and the formulas</summary>
+  <p class="hint">Encircled energy of a centred star in a circular aperture of radius r. Moffat: EE = 1 - (1 + r&sup2;/&alpha;&sup2;)<sup>1-&beta;</sup>, with &alpha; = FWHM / (2 &radic;(2<sup>1/&beta;</sup> - 1)). Gaussian: EE = 1 - exp(-4 ln2 r&sup2;/FWHM&sup2;). No guiding error, atmospheric dispersion, or central obscuration.
+  &beta; = 4.765 is the best Moffat match to Kolmogorov turbulence (<a href="https://doi.org/10.1046/j.1365-8711.2001.04937.x" target="_blank">Trujillo et al. 2001</a>); real images have stronger wings. "Delivered" values are measured on images; "site" values are the median seeing of a monitor, so a telescope's images there are larger. Where no published &beta; was found, the tool uses 3.0.</p>
+  <div class="tw"><table class="t" id="srcTab"><thead><tr><th class="l">Observatory</th><th>FWHM (&Prime;)</th><th>Kind</th><th class="l">Source of the FWHM</th><th>&beta;</th><th class="l">Source of &beta;</th><th class="l">Apertures, diameter (&Prime;)</th></tr></thead><tbody></tbody></table></div>
+</details>
+<footer class="footer"><a href="https://github.com/eartigau/encircled_gui" target="_blank">Source on GitHub</a> &middot; <a href="https://eartigau.github.io/" target="_blank">More tools</a></footer>
+<div id="tip" hidden></div>
+<script src="psf.js"></script><script src="observatories.js"></script><script src="app.js"></script>
+</body>
+</html>
